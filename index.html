@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>kushal hs — Portfolio</title>
+  <meta name="description" content="kushal hs — Personal portfolio" />
+  <style>
+    :root{
+      /* Light / white theme palette */
+      --bg:#ffffff; /* page background */
+      --card:#f8fafc; /* card backgrounds */
+      --muted:#475569; /* muted text (dark grey) */
+      --accent:#7c3aed; /* violet accent */
+      --accent-2:#06b6d4; /* teal accent */
+      --glass: rgba(0,0,0,0.04);
+      --radius:12px;
+      --maxw:1100px;
+      --mono: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    /* Accent applied to headings, links and important actions */
+    h2,h3{color:var(--accent)}
+    h1{color:var(--accent-2)}
+    a{color:var(--accent)}
+    a:hover{opacity:0.9}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--mono);
+      background:var(--bg);
+      color:#0f1724; /* dark text for light background */
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-top:70px;
+    }
+    .container{max-width:var(--maxw);margin:0 auto;padding:32px}
+
+    /* Header/Nav */
+    header{position:fixed;left:0;right:0;top:0;height:70px;display:flex;align-items:center;z-index:40;background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(15,23,36,0.04);}
+    nav{width:100%;}
+    .nav-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:inline-block}
+    .brand .name{font-weight:700}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px;border-radius:8px}
+    .nav-links a:hover{color:var(--accent);background:transparent}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:8px 12px;border-radius:10px;color:#fff !important;text-decoration:none;font-weight:600}
+    .cta:hover{color:#fff !important;opacity:0.9}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:center;padding:64px 0}
+    .intro h1{font-size:36px;margin:0 0 8px}
+    .intro p{margin:0 0 18px;color:var(--muted)}
+    .buttons{display:flex;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:transparent;border:1px solid rgba(15,23,36,0.06);color:var(--muted);text-decoration:none}
+    .btn:hover{color:#0f1724}
+    .btn--primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;border:0}
+    .btn--primary:hover{filter:brightness(0.98)}
+    .profile-card{background:var(--card);padding:18px;border-radius:16px;border:1px solid rgba(15,23,36,0.04);display:flex;flex-direction:column;align-items:center}
+    .profile-card .profile-name{color:var(--accent);font-weight:700}
+    .socials a{color:var(--accent);text-decoration:none;font-weight:600}
+    .profile-card img{width:280px;height:280px;object-fit:cover;border-radius:50%;display:block}
+    .socials{display:flex;gap:12px;margin-top:12px}
+
+    /* Sections */
+    section{padding:56px 0;border-top:1px solid rgba(15,23,36,0.04)}
+    h2{margin:0 0 18px}
+    .about{display:flex;gap:28px;align-items:flex-start}
+    .about .text{flex:1}
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{background:linear-gradient(90deg, rgba(124,58,237,0.06), rgba(6,182,212,0.04));padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+
+    /* New Skills section */
+    .skills-section{padding:36px 0}
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;align-items:start}
+    .skill-card{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(15,23,36,0.04)}
+    .skill-card h4{margin:0 0 8px}
+    .progress{height:10px;background:rgba(15,23,36,0.06);border-radius:999px;overflow:hidden}
+    .progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    .skill-meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(15,23,36,0.04)}
+    .card h3{color:var(--accent)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .card h3{margin:10px 0 6px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:24px}
+    .contact-card{background:var(--card);padding:18px;border-radius:12px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{padding:30px 0;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .profile-card img{width:220px;height:220px}
+      .contact-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden></div>
+          <div>
+            <div class="name">kushal hs</div>
+            <div class="small" style="font-size:12px;color:var(--muted)">Frontend Developer</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#student">Student</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <a class="cta" id="gh-link" href="#">GitHub</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="intro">
+        <h1>Hi — I'm kushal hs</h1>
+        <p>I'm a frontend developer building delightful and accessible user interfaces. I focus on performance, accessibility and clean, maintainable code — crafting responsive sites using modern HTML, CSS and JavaScript.</p>
+        <div class="buttons">
+          <a class="btn" href="#projects">See Projects</a>
+          <a class="btn btn--primary" href="mailto:kushal.hs789@gmail.com">Get In Touch</a>
+          <a class="btn btn--primary" href="resume.pdf" download>Download Resume</a>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">Based in India • Open to collaborations</div>
+      </div>
+      <aside>
+        <div class="profile-card">
+          <img src="profile.png" alt="kushal hs profile" onerror="this.style.display='none'" />
+          <div style="text-align:center;margin-top:12px">
+            <div class="profile-name">kushal hs</div>
+            <div class="small">UI / Frontend Developer</div>
+            <div class="socials">
+              <a href="#" title="Twitter" aria-label="Twitter" style="color:var(--muted);text-decoration:none">Twitter</a>
+              <a href="#" title="LinkedIn" aria-label="LinkedIn" style="color:var(--muted);text-decoration:none">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="student">
+      <h2>Education</h2>
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start">
+        <div>
+          <p><strong>Current Studies</strong></p>
+          <p class="small">I am currently pursuing my studies in Computer Science. My focus is on frontend development, data structures, algorithms, and building scalable web applications.</p>
+          <p class="small"><strong>College/University:</strong> Malnad College of Engineering</p>
+          <p class="small"><strong>Degree:</strong> Bachelor of Technology (B.Tech)</p>
+          <p class="small"><strong>Year:</strong> 3rd Year</p>
+          <p class="small"><strong>GPA/CGPA:</strong> 7</p>
+          <div style="margin-top:16px">
+            <strong>Relevant Coursework</strong>
+            <div class="skills" style="margin-top:8px">
+              <div class="skill">Data Structures</div>
+              <div class="skill">Algorithms</div>
+              <div class="skill">Web Development</div>
+              <div class="skill">Database Management</div>
+              <div class="skill">Object-Oriented Programming</div>
+              <div class="skill">Software Engineering</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="about">
+        <div class="text">
+          <p>Hello — I'm kushal hs, a frontend developer who focuses on creating fast, accessible, and responsive experiences on the web. I enjoy turning design concepts into polished, production-ready interfaces.</p>
+          <p class="small">Experience: I have built multiple responsive web apps and UI component libraries, with emphasis on accessibility and performance optimization. I work well in cross-functional teams and enjoy improving UX through small, thoughtful interactions.</p>
+          <p class="small">Interests: performance tuning, accessibility, design systems, and creating reusable UI components.</p>
+          <div style="margin-top:12px">
+            <strong>Core skills</strong>
+            <div class="skills" style="margin-top:8px">
+              <div class="skill">HTML</div>
+              <div class="skill">CSS</div>
+              <div class="skill">JavaScript</div>
+              <div class="skill">React</div>
+              <div class="skill">Tailwind</div>
+              <div class="skill">Accessibility</div>
+            </div>
+          </div>
+        </div>
+        <!-- contact card removed from About (moved to Contact section) -->
+      </div>
+    </section>
+
+    <section id="skills" class="skills-section">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h4>HTML</h4>
+          <div class="skill-meta">Semantic markup, accessibility, SEO-friendly structure</div>
+          <div class="progress" aria-hidden>
+            <div class="progress-fill" style="width:95%"></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h4>CSS</h4>
+          <div class="skill-meta">Responsive layout, animations, CSS architecture</div>
+          <div class="progress" aria-hidden>
+            <div class="progress-fill" style="width:90%"></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h4>JavaScript</h4>
+          <div class="skill-meta">DOM, ES6+, async patterns, small utilities</div>
+          <div class="progress" aria-hidden>
+            <div class="progress-fill" style="width:85%"></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h4>DSA</h4>
+          <div class="skill-meta">Algorithms, data structures, problem solving</div>
+          <div class="progress" aria-hidden>
+            <div class="progress-fill" style="width:75%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>About this website</h2>
+      <div class="projects-grid">
+        <article class="card">
+          <h3>Simple portfolio site</h3>
+          <p class="small">This site is a single-file portfolio built using plain HTML, CSS and JavaScript. The source and deployment are managed on GitHub.</p>
+          <p class="small">Technologies used: <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, and hosted via <strong>GitHub</strong>.</p>
+          <div style="margin-top:8px"><a class="btn btn--primary" id="repo-link" href="#">View Repository</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-card">
+            <p>If you'd like to work together or have a question, send me an email or reach out on GitHub.</p>
+            <p class="small"><strong>Email:</strong> <a href="mailto:kushal.hs789@gmail.com">kushal.hs789@gmail.com</a></p>
+            <p class="small"><strong>GitHub:</strong> <a id="gh-link-2" href="https://github.com/kushalhs789-hub">github.com/kushalhs789-hub</a></p>
+          </div>
+        </div>
+        <div>
+          <div class="contact-card">
+            <form id="contact-form" action="mailto:kushal.hs789@gmail.com" method="GET" enctype="text/plain">
+              <label class="small">Name</label>
+              <input name="name" type="text" style="width:100%;padding:8px;margin:6px 0;border-radius:8px;border:2px solid #7c3aed;background:#f8fafc;color:#0f1724;font-family:inherit" placeholder="Your name"/>
+              <label class="small">Message</label>
+              <textarea name="message" rows="4" style="width:100%;padding:8px;margin:6px 0;border-radius:8px;border:2px solid #7c3aed;background:#f8fafc;color:#0f1724;font-family:inherit" placeholder="Your message"></textarea>
+              <div style="text-align:right"><button class="btn btn--primary" type="submit">Send</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="small">© <span id="year"></span> kushal hs — Built with HTML/CSS/JS</div>
+    </footer>
+  </main>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+    // Replace GitHub placeholders if user provides link via prompt
+    const githubUrl = 'https://github.com/kushalhs789-hub';
+    const ghLink = document.getElementById('gh-link');
+    const ghLink2 = document.getElementById('gh-link-2');
+    const repoBtn = document.getElementById('repo-link');
+    if(ghLink) ghLink.href = githubUrl;
+    if(ghLink2) ghLink2.href = githubUrl;
+    if(repoBtn) repoBtn.href = githubUrl;
+  </script>
+</body>
+</html>
